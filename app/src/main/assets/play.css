@@ -1,0 +1,1462 @@
+:root {
+  --bg: #080a0d;
+  --surface: #11151a;
+  --surface-2: #181e25;
+  --surface-3: #202832;
+  --line: #303a46;
+  --line-bright: #485665;
+  --text: #f4f7fa;
+  --muted: #8e9aa8;
+  --cyan: #19d3f3;
+  --cyan-soft: #0c7184;
+  --pink: #f23868;
+  --orange: #ff8a36;
+  --green: #28d59a;
+  --red: #ed4b5f;
+  --shadow: 0 18px 70px #000b;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% -15%, #25313d 0, #10151b 34%, #06080b 78%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Noto Sans Thai", system-ui, sans-serif;
+  overscroll-behavior: none;
+}
+
+button,
+input { font: inherit; }
+
+button {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #232a32, #171c22);
+  color: var(--text);
+  font-weight: 760;
+  letter-spacing: .015em;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: inset 0 1px 0 #ffffff10, 0 2px 5px #0007;
+  transition: filter 70ms ease, transform 70ms ease, border-color 120ms ease;
+}
+
+button:active {
+  filter: brightness(1.28);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px #0008;
+}
+
+button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+button:disabled { opacity: .42; cursor: default; }
+
+.app {
+  position: relative;
+  top: 50%;
+  width: min(100vw, calc(100dvh * 4 / 3), 780px);
+  height: min(100dvh, calc(100vw * 3 / 4), 585px);
+  margin: auto;
+  padding: 9px;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-rows: 13% 21% 1fr;
+  gap: 7px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #171d24 0, #0c1015 70%);
+  border: 1px solid #3b4652;
+  border-radius: 17px;
+  box-shadow: inset 0 1px 0 #ffffff1c, inset 0 -1px 0 #000, var(--shadow);
+}
+
+.brand-plaque {
+  position: absolute;
+  left: 50%;
+  bottom: calc(9px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border: 1px solid #354553;
+  border-radius: 7px;
+  background: #111920;
+  color: #f3f7fa;
+  font-size: clamp(14px, 2.7vmin, 20px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: .14em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.brand-plaque span { color: var(--cyan); }
+.brand-plaque small { color: #a1adbb; font-size: 9px; letter-spacing: .02em; }
+.brand-plaque small[data-online="true"] { color: #75e9b8; }
+@media (max-width: 530px) {
+  .brand-plaque small { display: block; text-align: center; }
+}
+
+.page-title { display: grid; place-items: center; background: #090d11; border: 1px solid #26313b; border-radius: 10px; color: var(--cyan); font-size: clamp(16px, 3.3vmin, 25px); font-weight: 800; letter-spacing: .12em; }
+.menu-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.menu-pages .tab { min-height: 42px; padding: 4px; font-size: clamp(11px, 3vmin, 16px); }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #28313b;
+  border-radius: 10px;
+  background: #090c10;
+}
+
+.tab {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  font-size: clamp(13px, 3.25vmin, 23px);
+  font-weight: 720;
+  letter-spacing: .05em;
+}
+
+.tab.active {
+  color: #fff;
+  background: linear-gradient(180deg, #f63b6d, #c91f4d);
+  box-shadow: inset 0 1px 0 #ff8aa6, 0 3px 10px #df27534d;
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: 1.16fr .86fr .58fr 1.46fr .58fr .86fr 1.38fr;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #26313a;
+  border-radius: 11px;
+  background: #0a0e13;
+}
+
+.transport button { font-size: clamp(12px, 2.7vmin, 20px); }
+.transport #tapTempo { color: var(--cyan); touch-action: manipulation; }
+.transport .play { color: #fff; background: linear-gradient(180deg, #47323a, #271b20); border-color: #684351; }
+.transport .play.is-playing { background: linear-gradient(180deg, #30343a, #202328); border-color: #51565f; }
+.transport .play.is-playing.beat-pulse {
+  background: #c81e3a;
+  border-color: #eb6275;
+  color: #fff;
+  animation: play-beat 180ms linear;
+}
+@keyframes play-beat { from, to { box-shadow: inset 0 0 0 1px #eb6275, 0 0 8px #c81e3a66; } }
+.transport .bpm { color: var(--cyan); background: linear-gradient(180deg, #172d35, #101c22); border-color: #245b68; font-variant-numeric: tabular-nums; }
+#restart { color: var(--orange); }
+#bankButton { color: #d8f9ff; border-color: #37535f; }
+
+.page { display: none; min-height: 0; overflow: hidden; }
+.page.active { display: block; }
+
+#samplePage.active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 27%;
+  gap: 7px;
+  grid-row: 2 / 4;
+}
+
+.app.sample-mode { grid-template-rows: 13% 1fr; }
+.app.sample-mode .transport { display: none; }
+.app.sample-mode .page { grid-row: 2; }
+.sample-page-picker { display: flex; align-items: center; gap: 10px; color: var(--cyan); font-weight: 800; font-size: 13px; }
+.track-picker { min-width: 0; min-height: 36px; padding: 4px 6px; border: 1px solid #3d4a56; border-radius: 8px; color: var(--text); background: #18222b; font: inherit; font-size: 16px; }
+
+.sample-grid,
+.pattern-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.sample-pad,
+.pattern-pad {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  border-color: #31525d;
+  background: linear-gradient(145deg, #163a44, #10262e);
+  color: #f1fdff;
+  font-size: clamp(13px, 3.35vmin, 23px);
+  text-shadow: 0 1px 2px #000;
+}
+
+.sample-pad::before,
+.pattern-pad::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2d4a53;
+  box-shadow: 0 0 0 2px #081013;
+}
+
+.sample-pad { -webkit-touch-callout: none; user-select: none; }
+.sample-pad .sample-name { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sample-pad.missing { background: linear-gradient(145deg, #402329, #25181c); border-color: #60353e; color: #ceb9be; }
+/* Selected sample keeps its normal border; the LED indicates selection. */
+.sample-pad.selected::before { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+.sample-pad.flash { filter: brightness(1.65); }
+
+.file-pill {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 6px;
+  padding: 4px 6px;
+  overflow: hidden;
+  border: 1px solid #49606a;
+  border-radius: 5px;
+  background: #070b0ecf;
+  color: #b8c8d0;
+  font-size: clamp(8px, 1.65vmin, 12px);
+  font-weight: 560;
+  text-overflow: ellipsis;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.sample-controls {
+  display: grid;
+  grid-template-columns: repeat(3,.55fr 1.55fr .55fr) 1.15fr;
+  gap: 5px;
+}
+
+#samplePanDialog .sample-pan { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 4ch; align-items: center; gap: 9px; min-height: 32px; padding-inline: 8px; color: var(--orange); font-weight: 800; font-size: 13px; }
+#samplePanDialog .sample-pan input { width: 100%; min-width: 0; min-height: 36px; padding: 0; margin: 0; border: 0; background: transparent; accent-color: var(--orange); }
+.sample-pan output { text-align: right; }
+.sample-controls button { font-size: clamp(10px, 2.45vmin, 17px); }
+#volButton, #pitchButton, #panButton { color: var(--orange); border-color: #60472f; }
+
+.sequencer {
+  height: 79%;
+  padding: 5px;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 5px;
+  border: 1px solid #26313b;
+  border-radius: 10px;
+  background: #090d11;
+}
+
+.seq-row {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 13% repeat(var(--steps), 1fr);
+  gap: 3px;
+}
+
+.track-name {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #34404b;
+  border-radius: 6px;
+  background: #171d23;
+  color: #abb8c5;
+  font-size: clamp(8px, 2.05vmin, 14px);
+  font-weight: 760;
+}
+
+.step {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-color: #30404d;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #26333d, #192229);
+  box-shadow: inset 0 1px 0 #ffffff0e;
+}
+
+.step:nth-child(4n + 2) { border-left-color: #71808d; }
+.step.on { background: linear-gradient(180deg, #20d7f5, #078ea8); border-color: #6feaff; box-shadow: inset 0 1px 0 #d6fbff, 0 0 7px #11bcd555; }
+.step.double { background: linear-gradient(180deg, #ffab58, #db6819); border-color: #ffd19c; box-shadow: inset 0 1px 0 #fff0d8, 0 0 7px #ff8a3655; }
+.step.now { background: #563442; box-shadow: inset 0 0 0 2px var(--pink); }
+/* The current step lights up as one vertical playhead through all 4 tracks.
+   Keep existing cyan/orange programmed notes visible underneath the highlight. */
+#sequencer .step.now {
+  position: relative;
+  border-color: #fff2a2;
+  box-shadow: inset 0 0 0 2px #fff0a9, 0 0 12px #ffde70b0;
+  filter: brightness(1.35);
+}
+#sequencer .step.now::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffe58c38;
+  pointer-events: none;
+}
+
+
+.sequence-tools {
+  height: 21%;
+  padding-top: 6px;
+  display: grid;
+  grid-template-columns: minmax(64px, 1.15fr) .7fr 1.8fr .7fr 1.35fr minmax(40px, .8fr);
+  gap: 5px;
+}
+
+.sequence-tools button { font-size: clamp(10px, 2.25vmin, 16px); }
+#sequenceLock { font-size: clamp(15px, 3vmin, 22px); touch-action: none; -webkit-touch-callout: none; }
+#sequenceLock[aria-pressed="true"] { border-color: var(--orange); background: #53381d; }
+
+.pattern-grid { grid-template-rows: repeat(3, minmax(0, 1fr)); padding: 6px; border: 1px solid #26313b; border-radius: 10px; background: #090d11; }
+.pattern-pad { background: linear-gradient(145deg, #213340, #14232c); border-color: #3d5261; font-size: clamp(13px, 3.55vmin, 25px); }
+.pattern-pad { -webkit-touch-callout: none; user-select: none; }
+.pattern-pad.current { background: linear-gradient(145deg, #20c98d, #087354); border-color: #78efc5; box-shadow: 0 0 14px #1cc58b42; }
+.pattern-pad.queued { background: linear-gradient(145deg, #ff9b43, #c65f16); border-color: #ffd09d; box-shadow: 0 0 14px #ff8a3642; }
+
+.web-menu,
+.audio-unlock {
+  position: fixed;
+  z-index: 4;
+  min-height: 38px;
+  border-color: #3b4a57;
+  background: #10161ccc;
+  backdrop-filter: blur(8px);
+}
+
+.web-menu { right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); width: 44px; color: var(--cyan); }
+.audio-unlock { left: max(8px, env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom)); padding: 0 11px; color: var(--cyan); font-size: 12px; }
+.audio-unlock.ready { color: var(--green); border-color: #258f6c; }
+
+.green { background: linear-gradient(180deg, #24c991, #087354) !important; border-color: #55dfb4 !important; }
+.orange { background: linear-gradient(180deg, #ff9f51, #cc641d) !important; border-color: #ffc086 !important; }
+.blue { background: linear-gradient(180deg, #236379, #163e4c) !important; border-color: #4f8495 !important; }
+.danger { background: linear-gradient(180deg, #833644, #54232c) !important; border-color: #ad5261 !important; }
+.wide-button { width: 100%; min-height: 54px; margin: 6px 0; }
+
+dialog { width: min(95vw, 620px); max-height: 95dvh; border: 0; padding: 0; background: transparent; color: var(--text); }
+dialog::backdrop { background: #020305d9; backdrop-filter: blur(4px); }
+
+.dialog-card {
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--line-bright);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1b2128, #0d1116);
+  box-shadow: inset 0 1px 0 #ffffff18, var(--shadow);
+}
+
+.dialog-card h2 { margin: 0 0 10px; color: #dce5ec; text-align: center; font-size: clamp(15px, 3.2vmin, 23px); letter-spacing: .035em; }
+.compact { display: grid; grid-template-rows: repeat(5, minmax(43px, 1fr)); gap: 6px; width: min(78vw, 330px); height: min(92dvh, 470px); }
+.display { display: grid; place-items: center; border: 1px solid #315b68; border-radius: 8px; background: #09171c; color: var(--cyan); font-weight: 900; font-variant-numeric: tabular-nums; }
+
+.number-head { display: grid; grid-template-columns: 1fr 28%; gap: 6px; }
+.number-head output { min-height: 48px; display: grid; place-items: center; border: 1px solid #315b68; border-radius: 8px; background: #081217; color: var(--cyan); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
+.keypad button { min-height: 45px; font-size: 18px; }
+.dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+.dialog-actions button { min-height: 45px; }
+
+.save-card input { width: 100%; min-height: 50px; border: 1px solid #3d4a56; border-radius: 8px; background: #06090c; color: #fff; text-align: center; font-size: 20px; outline: none; }
+.save-card input:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px #19d3f329; }
+.bank-grid { height: min(50dvh, 190px); display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6px; }
+.bank-grid button.active, .pad-bpm-grid button.active { background: linear-gradient(180deg, #25c992, #087354); border-color: #62e7bc; }
+.setting-row { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+.setting-row button { min-height: 49px; }
+.setting-row button.off { color: #7e8a95; background: #11161b; }
+.pad-bpm-grid { height: min(48dvh, 225px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+.perform-bpm-grid { height: min(64dvh, 300px); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, minmax(43px, 1fr)); gap: 6px; }
+.perform-bpm-grid button { color: var(--cyan); font-variant-numeric: tabular-nums; }
+.perform-bpm-grid button.active { color: #fff; background: linear-gradient(180deg, #25c992, #087354); border-color: #62e7bc; }
+.perform-bpm-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 6px; margin-top: 6px; }
+.perform-bpm-actions button { min-height: 46px; }
+
+.dialog-title { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2b343e; padding-bottom: 9px; margin-bottom: 9px; }
+.dialog-title h2 { margin: 0; text-align: left; }
+.dialog-title button { min-height: 38px; padding: 0 14px; color: #fff; background: #29323b; }
+
+#mixerDialog {
+  position: fixed; inset: 0; box-sizing: border-box; margin: 0; width: 100%; max-width: none;
+  height: 100%; height: 100dvh; max-height: none; overflow: hidden; background: #131c25;
+}
+.mixer-card {
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(4px, 1.2vmin, 12px);
+  box-sizing: border-box; width: 100%; height: 100%; border: 0; border-radius: 0;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+           max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: #131c25; color: #edf5fa; overflow: hidden;
+}
+.mixer-card #mixerTracksPage { justify-self: start; }
+.mixer-card .dialog-title { margin: 0; border-bottom-color: #354654; }
+.mixer-card .dialog-title h2 { margin: 0; color: #edf5fa; }
+.mixer {
+  --fader-length: 40vh;
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr);
+  min-height: 0; gap: clamp(3px, 1vw, 8px);
+}
+.channel {
+  --fader-color: #50d9bf;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-items: center;
+  gap: 7px; padding: 8px 0; min-width: 0; border: 1px solid #354653; border-radius: 8px;
+  background: linear-gradient(180deg, #22313d, #18222d);
+}
+.channel.master { --fader-color: #ffaf6b; border-color: #91613b; background: #30251e; }
+.channel output { color: var(--fader-color); font-size: clamp(10px, 2vmin, 15px); font-weight: 850; font-variant-numeric: tabular-nums; }
+.channel-name {
+  box-sizing: border-box; width: 100%; min-width: 0; padding: 0 2px;
+  font-size: clamp(8px, 1.8vmin, 13px); font-weight: 850; line-height: 1.2;
+  height: 2.4em; text-align: center; white-space: normal; overflow-wrap: anywhere;
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.fader-slot { position: relative; width: 100%; height: 100%; min-height: 0; }
+.fader-rail {
+  position: absolute; inset: 9px auto 9px 50%; width: 6px; transform: translateX(-50%); border-radius: 4px;
+  background: linear-gradient(to top, var(--fader-color) var(--level), #090d13 var(--level));
+  box-shadow: 0 0 0 1px #455560; pointer-events: none;
+}
+.fader-slot::before {
+  content: ""; position: absolute; inset: 9px auto 9px 50%; width: min(64%, 40px); transform: translateX(-50%);
+  background: repeating-linear-gradient(to top, #455560 0 1px, transparent 1px 20%); pointer-events: none;
+}
+.mixer-fader {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-90deg);
+  display: block; box-sizing: border-box; width: var(--fader-length); height: clamp(24px, 5vw, 42px); margin: 0; padding: 0;
+  direction: ltr; -webkit-appearance: none; appearance: none; background: transparent; touch-action: none; cursor: ns-resize;
+}
+.mixer-fader::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.mixer-fader::-moz-range-track { height: 100%; background: transparent; }
+.mixer-fader::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 78%; margin-top: calc(clamp(24px, 5vw, 42px) * .11); border: 1px solid var(--fader-color);
+  border-radius: 4px; background: linear-gradient(90deg, #c3d1d8, #f5fafc 45%, #9fb2bf 50%, #d0dee6 56%, #b1c1cd);
+  box-shadow: 0 2px 4px #0009;
+}
+.mixer-fader::-moz-range-thumb {
+  width: 16px; height: 76%; border: 1px solid var(--fader-color); border-radius: 4px;
+  background: linear-gradient(90deg, #c3d1d8, #f5fafc 45%, #9fb2bf 50%, #d0dee6 56%, #b1c1cd); box-shadow: 0 2px 4px #0009;
+}
+.mixer-fader:focus-visible { outline: 2px solid var(--fader-color); outline-offset: 1px; border-radius: 6px; }
+
+.menu-card { display: grid; gap: 8px; }
+.menu-card > button { min-height: 55px; }
+.scroll-card, .project-card { max-height: 92dvh; overflow: auto; }
+.scroll-card p, .project-card p { color: #aab4be; text-align: center; }
+.midi-row { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid #303944; }
+.midi-row button { min-height: 39px; color: var(--orange); }
+.midi-value { color: var(--cyan); text-align: center; font-size: 12px; }
+.project-card [hidden] { display: none !important; }
+#projectStatus { min-height: 20px; color: var(--cyan); text-align: center; }
+#importFileName { overflow-wrap: anywhere; color: var(--cyan); }
+
+@media (max-aspect-ratio: 3/4) {
+  .app { top: 0; width: 100vw; height: 100dvh; padding: 7px; transform: none; grid-template-rows: 9% 13% 1fr; border: 0; border-radius: 0; }
+  .app.sample-mode { grid-template-rows: 9% 1fr; }
+  .sample-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); }
+  .sample-controls { grid-template-columns: repeat(3,minmax(18px,.55fr) minmax(48px,1.55fr) minmax(18px,.55fr)); grid-template-rows: 1fr 1fr; gap: 3px; }
+  .sample-controls button { min-width: 0; padding-inline: 1px; }
+  .sample-controls #mixerOpen { grid-column: 1 / -1; }
+  .sequencer { height: 84%; }
+  .sequence-tools { height: 16%; }
+  .seq-row { grid-template-columns: 16% repeat(var(--steps), 1fr); }
+  .audio-unlock { top: 4px; bottom: auto; left: 4px; opacity: .72; }
+  .web-menu { top: 4px; right: 4px; bottom: auto; }
+  .tabs { padding: 3px 50px; }
+  .transport { grid-template-columns: 1.2fr .85fr .6fr 1.4fr .6fr .8fr 1.25fr; }
+}
+
+[hidden] { display: none !important; }
+.access-gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: #171415; }
+.access-card { width: min(100%, 380px); box-sizing: border-box; padding: 30px; border: 1px solid #454048; border-radius: 22px; background: #242125; color: #f7f4f5; display: grid; gap: 14px; }
+.access-brand { margin: 0; color: #00c7df; font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+.access-card h1 { margin: 0 0 8px; font-size: 25px; }
+.access-card label { font-size: 14px; color: #c7bec7; }
+.access-card input { width: 100%; box-sizing: border-box; min-height: 58px; border: 1px solid #68606b; border-radius: 12px; background: #171415; color: white; text-align: center; font-size: 28px; letter-spacing: .25em; }
+.access-card input:focus { outline: 2px solid #00c7df; outline-offset: 2px; }
+.access-card button { min-height: 52px; font-size: 17px; }
+#accessError { min-height: 22px; margin: 0; color: #ff9aa5; font-size: 14px; }
+.app {
+  top: 0;
+  transform: none;
+  width: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+    calc(53px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  border-radius: 10px;
+}
+.app:has(#performPage.active) { grid-template-rows: clamp(40px, 15dvh, 110px) minmax(0, 1fr); }
+.app:has(#performPage.active) .page-title { display: none; }
+#performPage.active { display: grid; grid-template-columns: clamp(60px, 17%, 255px) minmax(0, 1fr) clamp(60px, 17%, 255px); grid-template-rows: minmax(0, 1fr); gap: 6px; }
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); gap: 6px; align-content: start; overflow: auto; min-height: 0; min-width: 0; padding: 6px; border: 1px solid #26313b; border-radius: 10px; background: #090d11; }
+.quick-grid button { min-height: 56px; padding: 5px; font-size: 14px; overflow-wrap: anywhere; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.quick-grid small { display: block; }
+.quick-tempo-value { color: var(--cyan); font-size: clamp(15px, 2.6vmin, 23px); font-variant-numeric: tabular-nums; }
+.quick-type.fx { color: var(--orange); }
+.quick-grid p, #quickError { font-size: 13px; margin: 2px; }
+.quick-form { display: grid; gap: 12px; }
+.quick-form label { display: grid; gap: 4px; }
+.quick-form :is(input, select) { box-sizing: border-box; min-width: 0; width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid #3d4a56; border-radius: 8px; background: #06090c; color: white; font: inherit; font-size: 16px; }
+.quick-vol-group { gap: 8px; }
+.quick-vol-wrap { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid #3d4a56; border-radius: 8px; background: #06090c; }
+#quickVol { width: 100%; min-width: 0; min-height: 36px; padding: 0; margin: 0; border: 0; background: transparent; accent-color: var(--green); box-shadow: none; }
+#quickVolValue { min-width: 58px; text-align: center; font-weight: 800; color: var(--green); padding: 6px 10px; border: 1px solid #385042; border-radius: 999px; background: linear-gradient(180deg, #122219, #0b1510); }
+.quick-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+@media (max-width: 480px) {
+  #performPage.active .pattern-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+  #performPage .quick-grid { padding: 3px; gap: 4px; }
+  #performPage .quick-grid button { font-size: 11px; padding: 3px; }
+}
+@media (max-width: 370px) {
+  .app { gap: 5px; }
+  .sample-grid, .pattern-grid, .sequencer { gap: 4px; }
+  .seq-row { gap: 2px; }
+  .sequence-tools { gap: 3px; }
+}
+
+/* v9: Thai typography and bounded quick-pad text; keep existing layout. */
+html, body, button, input, select, textarea { font-family: -apple-system, BlinkMacSystemFont, "Thonburi", "Noto Sans Thai", sans-serif; }
+.pattern-pad { overflow-wrap: anywhere; word-break: normal; line-break: auto; padding-inline: 5px; }
+.quick-grid button { max-width: 100%; min-width: 0; overflow: hidden; overflow-wrap: anywhere; word-break: break-word; line-height: 1.25; white-space: normal; }
+.quick-grid p { overflow-wrap: anywhere; }
+
+/* v14 - iPhone portrait: keep all shortcuts, prevent narrow sidebar text overflow.
+   Landscape layouts and native audio are intentionally unchanged. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .app:has(#performPage.active) {
+    grid-template-rows: clamp(62px, 10dvh, 94px) minmax(0, 1fr);
+    gap: 6px;
+  }
+  .app:has(#performPage.active) .transport {
+    min-width: 0;
+    min-height: 0;
+    padding: 4px;
+    gap: 3px;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,.75fr) minmax(0,.5fr) minmax(0,1.22fr) minmax(0,.5fr) minmax(0,.66fr) minmax(0,1.14fr);
+  }
+  .app:has(#performPage.active) .transport button {
+    min-width: 0;
+    min-height: 0;
+    padding: 2px 1px;
+    font-size: clamp(10px, 2.5vw, 15px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+  }
+  .app:has(#performPage.active) #performPage.active {
+    grid-template-columns: minmax(55px, 16%) minmax(0, 1fr) minmax(55px, 16%);
+    gap: 5px;
+  }
+  .app:has(#performPage.active) #performPage .quick-grid {
+    min-width: 0;
+    padding: 3px;
+    overflow-x: hidden;
+  }
+  .app:has(#performPage.active) #performPage .quick-grid p {
+    font-size: 0;
+    line-height: 1;
+    text-align: center;
+    overflow-wrap: normal;
+  }
+  .app:has(#performPage.active) #performPage .quick-grid p::before {
+    content: '+';
+    display: block;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1.3;
+  }
+  .app:has(#performPage.active) #performPage .quick-grid button {
+    min-width: 0;
+    max-width: 100%;
+    font-size: clamp(10px, 2.65vw, 13px);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* v17 - move ENABLE AUDIO and menu button lower in iPhone portrait,
+   below the transport row so they no longer overlap PLAY/BANK. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .audio-unlock,
+  .web-menu {
+    top: calc(env(safe-area-inset-top) + 108px);
+    bottom: auto;
+    opacity: .96;
+  }
+
+  .audio-unlock {
+    left: max(8px, env(safe-area-inset-left));
+    width: clamp(84px, 18vw, 108px);
+    min-height: 46px;
+    padding: 6px 7px;
+    font-size: 10px;
+    line-height: 1.1;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  .web-menu {
+    right: max(8px, env(safe-area-inset-right));
+    width: 44px;
+    min-height: 46px;
+  }
+}
+
+/* v18: portrait - dock the two floating utility buttons at the bottom corners.
+   This overrides v17's top positioning; do not affect audio or PAD sizing. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .audio-unlock,
+  .web-menu {
+    top: auto !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    z-index: 5;
+  }
+  .audio-unlock {
+    left: max(8px, env(safe-area-inset-left));
+    right: auto;
+  }
+  .web-menu {
+    right: max(8px, env(safe-area-inset-right));
+    left: auto;
+  }
+}
+
+
+/* v19: matching bottom utility button sizes in portrait; preserve all PADs and
+   the Native background-audio bridge. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .audio-unlock,
+  .web-menu {
+    box-sizing: border-box;
+    position: fixed;
+    top: auto !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    width: clamp(70px, 21vw, 82px) !important;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    margin: 0;
+    padding: 4px;
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.1;
+    text-align: center;
+    overflow: hidden;
+    overflow-wrap: normal;
+    white-space: normal;
+    opacity: 1;
+    z-index: 6;
+  }
+  .audio-unlock { left: max(8px, env(safe-area-inset-left)); right: auto; }
+  .web-menu { right: max(8px, env(safe-area-inset-right)); left: auto; font-size: 23px; }
+  .brand-plaque { z-index: 2; max-width: calc(100vw - 180px); }
+}
+
+/* v20: avoid truncating text-only LOCK / EDIT instead of missing lock emoji */
+.sequence-tools #sequenceLock {
+  font-size: clamp(10px, 2vw, 14px);
+  padding-inline: 2px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+
+/* v31 - compact mapped FX labels in narrow portrait sidebars.
+ No resizing of PADs, transport, audio controls or landscape grid. */
+#performPage .quick-grid button.gj-quick-has-midi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 22px 2px 4px;
+  overflow: hidden;
+  text-align: center;
+}
+#performPage .quick-grid .gj-fx-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#performPage .quick-grid .gj-fx-midi-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 100%;
+  color: #27d8f5;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+#performPage .quick-grid .gj-fx-midi-unlink {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #b4555c;
+  border-radius: 5px;
+  background: #602733;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  touch-action: manipulation;
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  #performPage .quick-grid button.gj-quick-has-midi {
+    min-height: 86px;
+    font-size: 11px;
+  }
+  #performPage .quick-grid .gj-fx-name {
+    font-size: clamp(9px, 2.5vw, 12px);
+  }
+  #performPage .quick-grid .gj-fx-midi-chip {
+    font-size: clamp(9px, 2.7vw, 11px);
+  }
+  #gjFxMapBanner {
+    max-width: calc(100vw - 180px) !important;
+    padding: 3px 5px !important;
+    gap: 5px !important;
+    border-radius: 8px !important;
+    white-space: normal;
+  }
+}
+
+/* v32: Cross is drawn with CSS strokes, independent of Thai/iOS fonts. */
+#performPage .quick-grid .gj-fx-midi-unlink {
+  position: absolute;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  -webkit-appearance: none;
+}
+#performPage .quick-grid .gj-fx-midi-unlink::before,
+#performPage .quick-grid .gj-fx-midi-unlink::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 11px;
+  height: 2px;
+  border: 0;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: none;
+  pointer-events: none;
+}
+#performPage .quick-grid .gj-fx-midi-unlink::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+#performPage .quick-grid .gj-fx-midi-unlink::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Sequence SAVE: bank and destination pad picker, sized for landscape iPad. */
+.gj-save-destination{width:min(94vw,580px);max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+.gj-save-label{display:block;color:#a9c8d1;font-size:12px;font-weight:800;letter-spacing:.07em;margin:9px 0 5px}
+.gj-save-banks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.gj-save-banks button{min-height:36px;padding:4px;font-size:14px;font-weight:800}
+.gj-save-pads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.gj-save-pads button{min-height:52px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-variant-numeric:tabular-nums}
+.gj-save-pads b{font-size:15px}
+.gj-save-pads small{font-size:9px;font-weight:700;color:#aeb9bd;letter-spacing:0}
+.gj-save-pads .occupied small{color:#e5b98b}
+.gj-save-banks button.selected,.gj-save-pads button.selected{background:linear-gradient(180deg,#32ce9e,#087254);border-color:#79ffcf;color:#fff}
+.gj-save-pads button.selected small{color:#fff}
+.gj-save-status{min-height:22px;margin-top:8px;text-align:center;color:#7cddc0;font-weight:800;font-size:12px}
+.gj-save-status.warning{color:#ffbc7e}
+@media(max-height:480px){.gj-save-destination{padding:8px}.gj-save-destination h2{margin-bottom:4px}.gj-save-label{margin:5px 0 3px}.gj-save-destination input{min-height:33px;font-size:16px}.gj-save-banks button{min-height:30px}.gj-save-pads button{min-height:38px}.gj-save-destination .dialog-actions button{min-height:34px}}
+
+/* GJ-Sampler Patch v1.0.10: remove iOS WebKit blue focus ring from PROJECT modal.
+   Preserve the project's existing card border and other control focus styles. */
+#projectDialog,
+#projectDialog:focus,
+#projectDialog:focus-visible,
+#projectDialog .project-card:focus,
+#projectDialog .project-card:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+/* GJ-Sampler Patch v1.0.13: remove iOS focus ring from DONE only. */
+#webMenuDialog .dialog-title > button:focus,
+#webMenuDialog .dialog-title > button:focus-visible,
+#projectDialog .dialog-title > button:focus,
+#projectDialog .dialog-title > button:focus-visible {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  box-shadow: none !important;
+}
+/* GJ-Sampler Patch v1.0.14 เน€เธยเนยเธเนโฌย BANK selector: remove blue focus halo only.
+   Paste at the END of your CURRENT working gj-theme.css. */
+#bankDialog #bankGrid button:focus,
+#bankDialog #bankGrid button:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+/* GJ-Sampler v1.0.15 - SAVE SEQUENCE keyboard-safe layout.
+   Append to the *current working* play.css; do not replace the stylesheet. */
+#saveDialog.gj-save-keyboard-open {
+  position: fixed !important;
+  top: calc(var(--gj-save-visual-top, 0px) + 6px) !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  width: min(95vw, 760px) !important;
+  max-height: calc(var(--gj-save-visual-height, 320px) - 12px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+}
+#saveDialog.gj-save-keyboard-open .gj-save-destination {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 7px 11px !important;
+}
+#saveDialog.gj-save-keyboard-open h2 {font-size: 16px !important; margin:0 0 3px !important;line-height:1.1 !important}
+#saveDialog.gj-save-keyboard-open .gj-save-label {font-size:10px !important;margin: 3px 0 2px !important;line-height:1.1 !important}
+#saveDialog.gj-save-keyboard-open #patternName {box-sizing:border-box;min-height:28px !important;height:28px !important;font-size:16px !important;padding:2px 8px !important}
+#saveDialog.gj-save-keyboard-open .gj-save-banks,
+#saveDialog.gj-save-keyboard-open .gj-save-pads {gap:3px !important}
+#saveDialog.gj-save-keyboard-open .gj-save-banks button {min-height:24px !important;height:24px !important;padding:1px !important;font-size:12px !important}
+#saveDialog.gj-save-keyboard-open .gj-save-pads button {min-height:30px !important;height:30px !important;padding:1px !important;gap:0 !important}
+#saveDialog.gj-save-keyboard-open .gj-save-pads b {font-size:12px !important;line-height:1.1 !important}
+#saveDialog.gj-save-keyboard-open .gj-save-pads small {font-size:8px !important;line-height:1 !important}
+#saveDialog.gj-save-keyboard-open .gj-save-status {min-height:13px !important;margin-top:3px !important;font-size:10px !important;line-height:1.2 !important}
+#saveDialog.gj-save-keyboard-open .dialog-actions {margin-top:4px !important;gap:5px !important}
+#saveDialog.gj-save-keyboard-open .dialog-actions button {min-height:32px !important;height:32px !important;padding:2px !important;font-size:13px !important}
+/* GJ-Sampler v1.0.15: Keep SAVE SEQUENCE within the visible iOS keyboard area.
+   No changes to save destination, BPM, pattern, audio or MIDI logic. */
+(()=>{
+  const dialog=document.getElementById('saveDialog');
+  const nameInput=document.getElementById('patternName');
+  if(!dialog || !nameInput) return;
+  const vv=window.visualViewport;
+  let updateScheduled=false;
+  function update(){
+    updateScheduled=false;
+    if(!dialog.open){dialog.classList.remove('gj-save-keyboard-open');return;}
+    const focused=document.activeElement===nameInput;
+    const visibleHeight=vv ? vv.height : window.innerHeight;
+    const keyboardVisible=visibleHeight < window.innerHeight*0.82;
+    const compact=focused || keyboardVisible;
+    dialog.classList.toggle('gj-save-keyboard-open', compact);
+    if(!compact)return;
+    dialog.style.setProperty('--gj-save-visual-height',Math.max(160,visibleHeight)+'px');
+    dialog.style.setProperty('--gj-save-visual-top',(vv ? vv.offsetTop : 0)+'px');
+  }
+  function schedule(){if(!updateScheduled){updateScheduled=true;requestAnimationFrame(update);}}
+  nameInput.addEventListener('focus',schedule);
+  nameInput.addEventListener('blur',()=>setTimeout(schedule,150));
+  dialog.addEventListener('close',()=>{
+    dialog.classList.remove('gj-save-keyboard-open');
+    dialog.style.removeProperty('--gj-save-visual-height');
+    dialog.style.removeProperty('--gj-save-visual-top');
+  });
+  window.addEventListener('resize',schedule);
+  vv?.addEventListener('resize',schedule);
+  vv?.addEventListener('scroll',schedule);
+})();
+/* GJ-Sampler Patch v1.0.18 เน€เธยเนยเธเนโฌย Professional Add BPM / FX dialog.
+   Append to the END of the existing play.css (do not replace).
+   Only styles #quickChoose; all button IDs/events remain unchanged. */
+#quickChoose {
+  box-sizing: border-box !important;
+  width: min(92vw, 490px) !important;
+  max-width: 490px !important;
+  max-height: min(90dvh, 520px) !important;
+  overflow: visible !important;
+  outline: none !important;
+}
+#quickChoose:focus, #quickChoose:focus-visible,
+#quickChoose :is(button,form):focus, #quickChoose :is(button,form):focus-visible {
+  outline: none !important;
+}
+#quickChoose .quick-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  padding: clamp(16px, 3vw, 24px) !important;
+  background: linear-gradient(155deg, #1b3343 0%, #101e2d 100%) !important;
+  border: 1px solid #486d7c !important;
+  border-radius: 19px !important;
+  box-shadow: 0 20px 65px #0009, inset 0 1px #b9e9fa22 !important;
+}
+#quickChoose #quickChooseTitle {
+  margin: 0 !important;
+  padding: 0 0 12px !important;
+  border-bottom: 1px solid #ffffff24 !important;
+  text-align: left !important;
+  font-size: clamp(19px, 3vmin, 24px) !important;
+  font-weight: 800 !important;
+  letter-spacing: .015em !important;
+  line-height: 1.3 !important;
+  color: #f2f8fc !important;
+}
+#quickChoose .dialog-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+#quickChoose .dialog-actions button {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 16px 10px !important;
+  border-radius: 13px !important;
+  font-weight: 800 !important;
+  font-size: 19px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+  box-shadow: inset 0 1px #ffffff32 !important;
+}
+#quickChoose #chooseQuickBpm,
+#quickChoose #chooseQuickFx {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 112px !important;
+}
+#quickChoose .dialog-actions button:last-child {
+  grid-column: 1 / -1 !important;
+  min-height: 45px !important;
+  padding: 10px !important;
+  color: #d4e1e9 !important;
+  background: #253947 !important;
+  border: 1px solid #4d6b79 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+#quickChoose .dialog-actions button:active { filter: brightness(1.12); }
+@media (max-height: 440px) {
+  #quickChoose .quick-form { gap: 9px !important; padding: 12px !important; }
+  #quickChoose #quickChooseTitle { padding-bottom: 7px !important; }
+  #quickChoose #chooseQuickBpm, #quickChoose #chooseQuickFx { min-height: 76px !important; gap: 5px !important; }
+  #quickChoose .dialog-actions button { padding: 8px !important; }
+}
+
+
+/* EDIT BPM / EDIT FX: keep Delete + Cancel on top and Save full width below. */
+#quickEdit .dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#quickEdit .dialog-actions > button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+/* EDIT FX: retain stored audio file metadata, with choose/preview buttons */
+#quickEdit .quick-file-group { display: grid; gap: 7px; min-width: 0; }
+#quickEdit .quick-file-row { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; min-height: 62px; padding: 7px; border: 1px solid #3d4a56; border-radius: 9px; background: #06090c; }
+#quickEdit .quick-file-details { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-left: 5px; }
+#quickEdit #quickFileName { display: block; font-size: 14px; font-weight: 750; color: #f3f5f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#quickEdit #quickFileStatus { color: #91a5b4; font-size: 11px; line-height: 1.2; }
+#quickEdit .quick-file-row button { flex: 0 0 auto; padding: 7px 11px; min-height: 41px; font-size: 13px; white-space: nowrap; }
+#quickEdit #quickChooseFile { border-color: #687b89; background: #29343e; }
+#quickEdit #quickPreview { border-color: #4a9870; color: #bfffd0; background: #18392c; min-width: 79px; }
+#quickEdit #quickPreview.is-playing { border-color: #e0a65b; color: #ffe1ad; background: #533719; }
+#quickEdit input.quick-file-hidden { display: none !important; }
+@media (max-width: 580px) { #quickEdit .quick-file-row button { padding-inline: 8px; font-size: 12px; } #quickEdit #quickFileName { font-size: 12px; } }
+
+
+/* GJ-Sampler: clean ADD BUTTON dialog (no mojibake or duplicate badges). */
+#quickChoose #quickChooseTitle::after,
+#quickChoose #chooseQuickBpm::before,
+#quickChoose #chooseQuickFx::before {
+  content: none !important;
+  display: none !important;
+}
+#quickChoose #chooseQuickBpm,
+#quickChoose #chooseQuickFx {
+  flex-direction: row !important;
+  gap: 0 !important;
+  min-height: 90px !important;
+  font-size: 22px !important;
+}
+@media (max-height: 440px) {
+  #quickChoose #chooseQuickBpm,
+  #quickChoose #chooseQuickFx { min-height: 70px !important; }
+}
+
+/* EDIT FX / BPM actions: SAVE full width above Delete and Cancel */
+#quickEdit .dialog-actions.quick-edit-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  gap: 8px !important;
+}
+#quickEdit .quick-edit-actions > button[type="submit"] {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#quickEdit .quick-edit-actions > #quickDelete { grid-column: 1; grid-row: 2; }
+#quickEdit .quick-edit-actions > #quickCancel { grid-column: 2; grid-row: 2; }
+#quickEdit .quick-edit-actions > #quickDelete[hidden] { display: none !important; }
+#quickEdit .quick-edit-actions:has(#quickDelete[hidden]) > #quickCancel { grid-column: 1 / -1 !important; }
+/* Prevent truncated labels on the FX file selector row */
+#quickEdit .quick-file-row { max-width: 100%; overflow: hidden; }
+#quickEdit .quick-file-details { overflow: hidden; }
+#quickEdit #quickFileStatus { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Confirmation shown only when DELETE is pressed in EDIT BPM / EDIT FX. */
+#quickDeleteConfirm { width: min(90vw, 420px); max-width: 420px; }
+#quickDeleteConfirm::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(5px); }
+#quickDeleteConfirm .quick-delete-card { padding: 22px 20px 18px; border-color: #566b7f; }
+#quickDeleteConfirm h2 { margin-bottom: 10px; }
+#quickDeleteConfirm p { margin: 5px 0 18px; text-align: center; color: #d9e2ec; font-size: 16px; line-height: 1.5; }
+#quickDeleteConfirm .quick-delete-confirm-actions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+#quickDeleteConfirm button { min-height: 52px; font-size: 16px; }
+
+/* PAD long-press editor: Close button spans the entire bottom row. */
+#padClipboardDialog .dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#padClipboardDialog .dialog-actions > button:last-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+}
+
+
+/* GJ-Sampler v1.0.28 - Professional metronome settings layout with L/C/R position control. */
+#webMenuDialog .gj-metronome-menu{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px;padding:8px 13px;border:1px solid var(--cyan,#00bfff);border-radius:9px;background:linear-gradient(110deg,#154a68a8,#12314ea8);color:#f7fbff;box-sizing:border-box;}
+#webMenuDialog .gj-metronome-label{display:flex;align-items:center;gap:8px;min-height:40px;padding:0;background:transparent;border:0;box-shadow:none;color:#f7fbff;font-size:clamp(12px,2vw,17px);font-weight:800;letter-spacing:.025em;text-align:left;}
+#webMenuDialog .gj-metronome-label span{font-size:16px;color:var(--cyan);}
+#webMenuDialog .gj-metronome-options{display:flex;flex-shrink:0;overflow:hidden;border:1px solid #70c7ef;border-radius:999px;background:#0b2130;}
+#webMenuDialog .gj-metronome-options button{width:66px;min-height:40px;padding:6px 8px;border:0;border-radius:0;background:transparent;color:white;font-weight:750;box-shadow:none;}
+#webMenuDialog .gj-metronome-options button[aria-pressed="true"]{background:#00a9e8;color:#fff;box-shadow:inset 0 0 8px #53f4ff77;}
+.gj-metro-settings-card{display:grid;gap:12px;}
+.gj-metro-beat-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.gj-metro-beat-preview button{display:grid;gap:4px;align-content:center;justify-items:center;min-height:74px;padding:10px 6px;border:1px solid #4ab3dd;border-radius:12px;background:linear-gradient(180deg,#14374a,#0d2230);color:#f7fbff;box-shadow:none;}
+.gj-metro-beat-preview button.accent{border-color:#69dfff;background:linear-gradient(180deg,#1290d7,#0f608e);box-shadow:0 0 0 1px #69dfff inset,0 0 12px #20c5ff30;}
+.gj-metro-beat-preview .gj-metro-beat-index{font-size:11px;color:#d4ecff;opacity:.9;letter-spacing:.04em;}
+.gj-metro-beat-preview strong{font-size:20px;line-height:1;font-weight:850;}
+.gj-metro-beat-preview small{font-size:11px;color:#daf6ff;opacity:.95;}
+.gj-metro-beat-editor,.gj-metro-global-section{display:grid;gap:12px;padding:14px;border:1px solid #36576a;border-radius:14px;background:linear-gradient(180deg,#0e1d29,#0a141c);}
+.gj-metro-beat-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.gj-metro-beat-heading strong{display:block;font-size:22px;letter-spacing:.03em;}
+.gj-metro-beat-heading p{margin:2px 0 0;color:#a9c8d9;font-size:12px;}
+#gjMetroTestBeat{min-height:42px;padding:0 14px;background:linear-gradient(180deg,#1d6d91,#134761);border-color:#58c8ef;white-space:nowrap;}
+.gj-metro-editor-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;}
+.gj-metro-field{display:grid;gap:7px;font-weight:800;color:#edf8ff;}
+.gj-metro-field :is(select,input){box-sizing:border-box;min-width:0;width:100%;min-height:48px;padding:8px 12px;border:1px solid #3d4a56;border-radius:10px;background:#06090c;color:white;font:inherit;font-size:16px;}
+.gj-metro-pan-field span{display:block;}
+.gj-metro-pan-segment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.gj-metro-pan-segment button{min-height:48px;border-radius:10px;background:linear-gradient(180deg,#1a3340,#112431);border-color:#3e7087;color:#e8f7ff;box-shadow:none;}
+.gj-metro-pan-segment button.active{background:linear-gradient(180deg,#1dd0f0,#0d88af);border-color:#7feeff;color:#fff;box-shadow:0 0 0 1px #a5f7ff inset,0 0 12px #20c5ff2f;}
+.gj-metro-volume-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 0;}
+#gjMetroVolume{min-height:40px;padding:0;margin:0;border:0;background:transparent;accent-color:var(--cyan);box-shadow:none;}
+#gjMetroVolumeText{min-width:62px;text-align:center;font-weight:850;color:var(--cyan);padding:6px 10px;border:1px solid #385b68;border-radius:999px;background:linear-gradient(180deg,#12232d,#0a1218);}
+.gj-metro-preview-button{min-height:52px;background:linear-gradient(180deg,#24c0f0,#0d7cb0)!important;border-color:#7fe8ff!important;color:#fff!important;}
+@media (max-width:700px){.gj-metro-editor-grid{grid-template-columns:1fr;} .gj-metro-beat-heading{align-items:flex-start;flex-direction:column;} #gjMetroTestBeat{width:100%;}}
+@media (max-width:520px){#webMenuDialog .gj-metronome-menu{padding:7px 8px;gap:6px;}#webMenuDialog .gj-metronome-options button{width:49px;min-height:36px;} .gj-metro-beat-preview{grid-template-columns:repeat(2,minmax(0,1fr));} .gj-metro-beat-preview button{min-height:68px;}}
+
+/* Metronome global output; four beats keep independent sound only. */
+#gjMetroDialog .gj-metro-beat-preview button { min-height: 58px; }
+#gjMetroDialog .gj-metro-beat-preview small { display:none; }
+#gjMetroDialog .gj-metro-editor-grid { grid-template-columns: 1fr; }
+#gjMetroDialog .gj-metro-pan-segment { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#gjMetroDialog .gj-metro-global-section { gap: 10px; }
+
+/* Per-beat pan editor, with the global output selector preserved below it. */
+#gjMetroDialog .gj-metro-editor-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+#gjMetroDialog .gj-metro-beat-preview button{min-height:70px;}
+#gjMetroDialog .gj-metro-beat-preview small{display:block;font-size:11px;color:#d4f8ff;}
+#gjMetroDialog #gjMetroBeatPan button{min-width:0;}
+@media(max-width:700px){#gjMetroDialog .gj-metro-editor-grid{grid-template-columns:1fr;}}
+
+/* PAD audio stereo pan - independent from metronome settings. */
+#samplePanDialog .dialog-card{width:min(92vw,540px);max-width:540px;gap:12px;padding:18px;}
+#samplePanDialog .dialog-title{margin:0;}
+#samplePanDialog .gj-pad-pan-heading{display:flex;justify-content:space-between;gap:10px;color:#a5d3e4;font-size:12px;font-weight:800;}
+#samplePanDialog .gj-pad-pan-lcr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+#samplePanDialog .gj-pad-pan-lcr button{min-height:57px;background:linear-gradient(180deg,#20465a,#112c3c);border:1px solid #5aa6c8;border-radius:10px;color:#fff;font-size:20px;}
+#samplePanDialog .gj-pad-pan-lcr button[aria-pressed="true"]{background:linear-gradient(180deg,#1dcaf1,#0784b4);border-color:#a0f5ff;box-shadow:inset 0 0 0 1px #a0f5ff,0 0 12px #25caf455;}
+#samplePanDialog .gj-pad-pan-slider-label{font-size:13px;color:#e6f6fc;font-weight:800;}
+#samplePanDialog .sample-pan{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:12px;padding:0;}
+#samplePanDialog .sample-pan input{accent-color:#19d3f3;}
+#samplePanDialog .gj-pad-pan-scale{display:flex;justify-content:space-between;font-size:11px;color:#a4c4d4;}
+
+/* PAD PAN uses three fixed output choices only; no fine-pan slider. */
+#samplePanDialog .gj-pad-pan-scale{margin-top:2px;}
+
+/* PAD PAN settings within METRONOME SETTINGS โ€” no slider, only L/C/R. */
+#gjMetroDialog .gj-pad-pan-in-metro{display:grid;gap:10px;padding:12px;border:1px solid #3a657b;border-radius:12px;background:linear-gradient(180deg,#142e3c,#10212d)}
+#gjMetroDialog .gj-pad-pan-header{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f1fbff}
+#gjMetroDialog .gj-pad-pan-header strong{font-size:16px;letter-spacing:.03em}
+#gjMetroDialog .gj-pad-pan-header span{font-size:11px;color:#a8d3e5;font-weight:750}
+#gjMetroDialog .gj-pad-pan-controls{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:end}
+#gjMetroDialog #gjMetroPadPicker{width:100%;min-width:0;height:46px;min-height:46px;padding:8px 10px;border-radius:9px;border:1px solid #4b849e;background:#0b1b26;color:#fff;font-weight:700}
+#gjMetroDialog #gjMetroPadPan button{min-height:46px}
+@media(max-width:610px){#gjMetroDialog .gj-pad-pan-controls{grid-template-columns:1fr}}
+/* Keep all settings usable on short iPad/iPhone viewports. */
+#gjMetroDialog{max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+#gjMetroDialog .gj-metro-settings-card{height:auto;max-height:none;overflow:visible;gap:9px}
+#gjMetroDialog .gj-metro-global-section{padding:10px;gap:9px}
+#gjMetroDialog .gj-metro-beat-editor{padding:10px}
+
+/* PAD PAN global control: one L/C/R selection for all 36 sample tracks. */
+#gjMetroDialog .gj-pad-pan-in-metro{gap:8px}
+#gjMetroDialog .gj-pad-pan-in-metro .gj-metro-pan-segment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#gjMetroDialog .gj-pad-pan-status{display:block;color:#a8d3e5;font-size:12px;font-weight:600;line-height:1.35}
+#gjMetroDialog .gj-pad-pan-in-metro .gj-metro-field{width:100%}
+
+
+/* METRONOME SETTINGS: compact, viewport-fitted layout (2026-11-22).
+   Only the selected four beats, one pad-output setting, and one metronome-output setting. */
+#gjMetroDialog {
+  box-sizing:border-box;
+  width:min(94vw, 790px);
+  max-width:790px;
+  max-height:calc(100dvh - 20px);
+  margin:auto;
+  overflow:hidden;
+}
+#gjMetroDialog .gj-metro-settings-card {
+  box-sizing:border-box;
+  display:grid;
+  width:100%;
+  height:auto;
+  max-height:calc(100dvh - 20px);
+  overflow:hidden;
+  gap:clamp(4px, .9dvh, 9px);
+  padding:clamp(7px, 1.3dvh, 12px);
+}
+#gjMetroDialog .dialog-title{min-height:34px;padding:0 0 5px;margin:0;}
+#gjMetroDialog .dialog-title h2{margin:0;font-size:clamp(15px,2.5vmin,21px);line-height:1.15;}
+#gjMetroDialog .dialog-title button{min-height:32px;padding:3px 11px;}
+#gjMetroDialog .gj-metro-beat-preview{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px, .9vw, 8px);}
+#gjMetroDialog .gj-metro-beat-preview button{min-height:clamp(47px,9dvh,63px);padding:3px 5px;gap:1px;}
+#gjMetroDialog .gj-metro-beat-preview strong{font-size:clamp(14px,3vmin,20px);}
+#gjMetroDialog .gj-metro-beat-preview .gj-metro-beat-index{font-size:10px;}
+#gjMetroDialog .gj-metro-beat-preview small{display:none;}
+#gjMetroDialog .gj-metro-beat-editor,
+#gjMetroDialog .gj-metro-global-section{gap:clamp(5px,1dvh,9px);padding:clamp(7px,1.3dvh,11px);border-radius:10px;}
+#gjMetroDialog .gj-metro-editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;}
+#gjMetroDialog .gj-metro-field{gap:4px;font-size:clamp(11px,2vmin,14px);line-height:1.2;}
+#gjMetroDialog .gj-metro-field select{box-sizing:border-box;min-height:clamp(31px,5.6dvh,42px);height:clamp(31px,5.6dvh,42px);padding:4px 10px;font-size:clamp(12px,2.2vmin,16px);}
+#gjMetroDialog .gj-metro-pan-segment{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.1vw,9px);}
+#gjMetroDialog .gj-metro-pan-segment button{min-width:0;min-height:clamp(33px,6dvh,45px);font-size:clamp(12px,2.5vmin,17px);}
+#gjMetroDialog .gj-pad-pan-in-metro{gap:5px;padding:clamp(6px,1dvh,9px);}
+#gjMetroDialog .gj-pad-pan-header{gap:8px;}
+#gjMetroDialog .gj-pad-pan-header strong{font-size:clamp(12px,2.1vmin,15px);}
+#gjMetroDialog .gj-pad-pan-header span{font-size:clamp(9px,1.5vmin,11px);white-space:nowrap;}
+#gjMetroDialog .gj-pad-pan-status{display:none !important;}
+#gjMetroDialog .gj-metro-volume-wrap{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0;}
+#gjMetroDialog #gjMetroVolume{min-height:clamp(26px,4dvh,35px);height:clamp(26px,4dvh,35px);}
+#gjMetroDialog #gjMetroVolumeText{min-width:55px;padding:5px 7px;font-size:13px;}
+#gjMetroDialog .gj-metro-preview-button{min-height:clamp(39px,7dvh,50px);font-size:clamp(12px,2.5vmin,17px);}
+@media (max-height:650px){
+ #gjMetroDialog{max-height:calc(100dvh - 8px);}
+ #gjMetroDialog .gj-metro-settings-card{max-height:calc(100dvh - 8px);padding:6px;gap:4px;}
+ #gjMetroDialog .gj-metro-global-section{gap:5px;padding:6px;}
+ #gjMetroDialog .gj-metro-beat-editor{padding:6px;}
+ #gjMetroDialog .gj-metro-beat-preview button{min-height:41px;}
+ #gjMetroDialog .gj-metro-pan-segment button{min-height:31px;}
+ #gjMetroDialog .gj-metro-preview-button{min-height:35px;}
+}
+
+/* ALL PAD PAN now has a separate screen; metronome settings are independent. */
+#webMenuDialog #gjAllPadPanOpen{
+  width:100%;min-height:49px;border:1px solid #57badc;border-radius:10px;
+  background:linear-gradient(180deg,#17445d,#103047);color:#f5fbff;
+  font-size:clamp(13px,2.8vmin,17px);font-weight:800;
+}
+#gjAllPadPanDialog{box-sizing:border-box;width:min(92vw,640px);max-width:640px;max-height:calc(100dvh - 24px);overflow:hidden;}
+#gjAllPadPanDialog .gj-all-pad-dialog-card{display:grid;gap:14px;padding:clamp(12px,2.5vmin,20px);}
+#gjAllPadPanDialog .dialog-title{margin:0;}
+#gjAllPadPanDialog .gj-all-pad-subtitle{margin:0;color:#9dc6d9;font-weight:750;font-size:13px;letter-spacing:.06em;}
+#gjAllPadPanDialog .gj-pad-pan-in-metro{display:grid;gap:12px;padding:14px;border:1px solid #3a657b;border-radius:12px;background:linear-gradient(180deg,#142e3c,#10212d);}
+#gjAllPadPanDialog .gj-pad-pan-header{display:flex;justify-content:space-between;gap:10px;align-items:center;}
+#gjAllPadPanDialog .gj-pad-pan-header strong{font-size:16px;}
+#gjAllPadPanDialog .gj-pad-pan-header span{font-size:12px;color:#b0d7e6;}
+#gjAllPadPanDialog .gj-metro-field{display:grid;gap:8px;}
+#gjAllPadPanDialog .gj-metro-pan-segment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+#gjAllPadPanDialog .gj-metro-pan-segment button{min-height:54px;border:1px solid #4e91ae;border-radius:10px;background:linear-gradient(180deg,#184056,#112c3a);color:white;font-size:19px;}
+#gjAllPadPanDialog .gj-metro-pan-segment button.active{background:linear-gradient(180deg,#2bd3f6,#078db8);border-color:#9ceefe;box-shadow:inset 0 0 0 1px #aef4ff;}
+@media(max-height:440px){#gjAllPadPanDialog .gj-all-pad-dialog-card{gap:7px;padding:8px;}#gjAllPadPanDialog .gj-pad-pan-in-metro{padding:8px;gap:6px;}#gjAllPadPanDialog .gj-metro-pan-segment button{min-height:39px;}}
+
+/* ALL PAD PAN back inside METRONOME SETTINGS; independent output bus remains unchanged. */
+#gjMetroDialog .gj-pad-pan-in-metro{display:grid;gap:5px;padding:clamp(6px,1dvh,10px);border:1px solid #3a657b;border-radius:10px;background:linear-gradient(180deg,#142e3c,#10212d)}
+#gjMetroDialog .gj-pad-pan-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gjMetroDialog .gj-pad-pan-header strong{font-size:clamp(12px,2.2vmin,16px)}
+#gjMetroDialog .gj-pad-pan-header span{font-size:clamp(9px,1.6vmin,11px);color:#a8d3e5}
+#gjMetroDialog .gj-pad-pan-in-metro .gj-metro-pan-segment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#gjMetroDialog .gj-pad-pan-in-metro .gj-metro-pan-segment button{min-height:clamp(32px,6dvh,48px)}
+#gjMetroDialog .gj-pad-pan-in-metro .gj-metro-field{gap:4px}
+#gjMetroDialog .gj-metro-settings-card{gap:clamp(4px,1dvh,10px)}
+#gjMetroDialog .gj-metro-global-section{gap:clamp(5px,1dvh,9px)}
+
+
+/* WEB MENU: make METRONOME SOUND match the other menu rows. */
+#webMenuDialog .gj-metronome-menu {
+  background: linear-gradient(150deg, #28455b 0%, #132c3d 46%, #0c1c2b 100%);
+  border: 1px solid #3c738c;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 #c3f5ff25, inset 0 -1px 0 #0005, 0 2px 6px #0008;
+}
+#webMenuDialog .gj-metronome-label {
+  color: #f4f7fa;
+}
+#webMenuDialog .gj-metronome-label span {
+  color: #f4f7fa;
+}
+
+/* Settings and version pages */
+.gj-app-settings-card{display:grid;gap:12px;width:min(92vw,600px);padding:18px;border-radius:15px;}
+.gj-app-settings-card .dialog-title{margin-bottom:2px;}
+.gj-app-settings-card .gj-setting-row{width:100%;min-height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;text-align:left;background:linear-gradient(180deg,#234962,#142e41);border:1px solid #58a5cc;border-radius:11px;font-size:17px;}
+
+.gj-app-settings-card .gj-setting-row span{font-size:12px;opacity:.75;}
+.gj-app-settings-card .gj-setting-danger{border-color:#bd6072;}
+.gj-app-settings-card .gj-version-info{display:grid;gap:14px;justify-items:center;padding:25px 12px;background:#101e2c;border:1px solid #3e7a9d;border-radius:12px;color:#f6fbff;}
+.gj-app-settings-card .gj-version-info strong{font-size:23px;letter-spacing:.06em;}
+.gj-app-settings-card .gj-version-info span{font-size:16px;}
+.gj-app-settings-card .gj-reset-warning{margin:0;color:#e2e8ed;text-align:center;line-height:1.55;font-size:15px;}
+.gj-app-settings-card #gjFactoryResetStatus{min-height:18px;margin:0;color:#ffb1b8;text-align:center;font-size:14px;}
+.gj-app-settings-card .gj-reset-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.gj-app-settings-card .gj-reset-actions button{min-height:52px;}
+@media(max-height:550px){.gj-app-settings-card{padding:12px;gap:8px}.gj-app-settings-card .gj-setting-row{min-height:48px}}
+
+/* GJ step-specific volume editor */
+.gj-step-volume-label{font-size:clamp(8px,1.3vmin,12px);font-weight:750;color:white;pointer-events:none;display:block;text-align:center}
+.gj-step-volume-card{width:min(92vw,480px);padding:20px;box-sizing:border-box}
+.gj-step-volume-position{text-align:center;color:#9bb0c1;font-size:13px;margin:8px 0}
+.gj-step-volume-readout{text-align:center;font-size:32px;color:#27daf4;font-weight:800;margin:12px 0}
+#gjStepVolumeSlider{width:100%;height:36px;accent-color:#25d5ec;touch-action:pan-x}
+.gj-step-volume-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0}
+.gj-step-volume-presets button,.gj-step-volume-done{min-height:43px;border:1px solid #527084;border-radius:9px;background:#243848;color:#f1f8fd;font-weight:700}
+.gj-step-volume-done{display:block;width:100%;background:#127b91;border-color:#38e4fa;margin-top:12px}
+
+/* v21: universal bottom utility dock across iPad and iPhone sizes.
+   Earlier portrait @media rules moved both controls to the top on wider iPads;
+   override them irrespective of width, orientation, or aspect ratio. */
+.audio-unlock,
+.web-menu {
+  position: fixed !important;
+  box-sizing: border-box;
+  top: auto !important;
+  bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  margin: 0;
+  opacity: 1;
+  z-index: 6;
+}
+.audio-unlock {
+  left: max(8px, env(safe-area-inset-left, 0px)) !important;
+  right: auto !important;
+  width: 90px;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+}
+.web-menu {
+  right: max(8px, env(safe-area-inset-right, 0px)) !important;
+  left: auto !important;
+  width: 44px;
+  font-size: 23px;
+}
+/* Preserve a usable bottom strip for the utility buttons in every screen mode. */
+.app {
+  padding-bottom: calc(53px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Saved BPM: highlight an armed change without resizing transport controls. */
+#bpmButton.gj-tempo-pending { color: #ffb56f; font-size: clamp(10px, 1.7vmin, 16px); }
+
+/* PAD fill mode: keep the existing pad dimensions and put a small marker in the corner. */
+.pattern-pad.gj-fill-return::after{content:"FILL";position:absolute;top:4px;right:5px;font-size:clamp(8px,1.5vmin,12px);line-height:1;font-weight:800;letter-spacing:.03em;color:inherit;opacity:.85;pointer-events:none;}
+#padClipboardDialog #padPlaybackMode{width:100%;min-width:0;min-height:42px;font-size:clamp(13px,2.8vmin,16px);padding:6px 8px;}
+#padClipboardDialog .quick-form{max-height:90dvh;overflow-y:auto;}
+
+/* PAD CHANGE in the main WEB MENU. Keep the existing menu rows and sizing. */
+#webMenuDialog .gj-pad-change-setting{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  box-sizing:border-box;min-height:55px;padding:8px 13px;
+  background:linear-gradient(150deg,#28455b 0%,#132c3d 46%,#0c1c2b 100%);
+  border:1px solid #3c738c;border-radius:8px;
+  box-shadow:inset 0 1px 0 #c3f5ff25,inset 0 -1px 0 #0005,0 2px 6px #0008;
+  color:#f4f7fa;font-size:clamp(12px,2.6vmin,17px);font-weight:800;
+  text-align:left;letter-spacing:.025em;
+}
+#webMenuDialog #gjPadChangeMode{
+  box-sizing:border-box;width:51%;max-width:210px;min-width:0;min-height:38px;
+  padding:5px 8px;border:1px solid #70c7ef;border-radius:8px;
+  background:#0b2130;color:#f6fbff;font:inherit;font-size:clamp(12px,2.5vmin,16px);
+  letter-spacing:0;
+}
+#webMenuDialog .menu-card{box-sizing:border-box;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;}
+@media(max-width:520px){#webMenuDialog .gj-pad-change-setting{padding:7px 8px;gap:6px;}}
+@media(max-height:550px){
+  #webMenuDialog .menu-card{gap:5px;padding:8px;}
+  #webMenuDialog .dialog-title{padding-bottom:4px;margin-bottom:2px;}
+  #webMenuDialog .dialog-title button,#webMenuDialog .menu-pages .tab{min-height:32px;}
+  #webMenuDialog .menu-card > button{min-height:38px;}
+  #webMenuDialog .gj-pad-change-setting,#webMenuDialog .gj-metronome-menu{min-height:42px;padding:4px 8px;}
+  #webMenuDialog #gjPadChangeMode{min-height:32px;}
+  #webMenuDialog .gj-metronome-label,#webMenuDialog .gj-metronome-options button{min-height:32px;}
+}
+
+/* SAMPLE activity: actual mixer voices stay green; each hit flashes the LED.
+   Keep the original orange selection border and all existing pad geometry. */
+#samplePads .sample-pad.gj-sample-playing{background:linear-gradient(145deg,#176d61,#124b47 48%,#0c2935);}
+#samplePads .sample-pad.gj-sample-playing::before{background:#59ffb4;box-shadow:0 0 0 2px #073a2e,0 0 10px 2px #2affab;}
+#samplePads .sample-pad.gj-sample-hit-a::before{animation:gj-sample-hit-a 160ms ease-out;}
+#samplePads .sample-pad.gj-sample-hit-b::before{animation:gj-sample-hit-b 160ms ease-out;}
+@keyframes gj-sample-hit-a{0%,35%{background:#fff;box-shadow:0 0 0 2px #4bffb3,0 0 12px 4px #6dffbd;}100%{}}
+@keyframes gj-sample-hit-b{0%,35%{background:#fff;box-shadow:0 0 0 2px #4bffb3,0 0 12px 4px #6dffbd;}100%{}}
+
+
+/* v12 sample page: show 12 pads (4x3) while keeping pad size close to the previous layout
+   by shrinking the circled top header area and bottom controls. */
+.app.sample-mode { grid-template-rows: 10% 1fr; }
+.app.sample-mode .page-title {
+  border-radius: 9px;
+  font-size: clamp(14px, 2.9vmin, 22px);
+  letter-spacing: .09em;
+}
+#samplePage.active {
+  grid-template-rows: minmax(30px, auto) minmax(0, 1fr) 19%;
+  gap: 5px;
+}
+.sample-page-picker {
+  gap: 6px;
+  font-size: 12px;
+}
+.sample-page-picker .track-picker {
+  min-height: 30px;
+  height: 30px;
+  padding: 2px 6px;
+  font-size: 14px;
+}
+#samplePads.sample-grid {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+#samplePads .sample-pad {
+  font-size: clamp(12px, 3.0vmin, 20px);
+}
+#samplePads .sample-pad::before {
+  top: 5px;
+  left: 6px;
+}
+#samplePads .file-pill {
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  padding: 2px 5px;
+  font-size: clamp(7px, 1.45vmin, 11px);
+}
+.sample-controls {
+  gap: 4px;
+}
+.sample-controls button {
+  min-height: 34px;
+  font-size: clamp(9px, 2.05vmin, 14px);
+  padding: 2px 4px;
+}
+@media (max-height: 560px) {
+  .app.sample-mode { grid-template-rows: 9% 1fr; }
+  #samplePage.active { grid-template-rows: minmax(28px, auto) minmax(0, 1fr) 18%; }
+  .sample-controls button { min-height: 30px; }
+  #samplePads.sample-grid { gap: 4px; }
+}
+
+/* Compact SAMPLE chrome: maximize space for the third row. */
+.app.sample-mode { grid-template-rows: clamp(26px, 6%, 38px) minmax(0, 1fr); }
+#samplePage.active { grid-template-rows: 30px minmax(0, 1fr) clamp(34px, 10%, 52px); }
+#samplePads.sample-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+@media (max-aspect-ratio: 3/4) {
+  #samplePads.sample-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); }
+  #samplePage.active { grid-template-rows: 30px minmax(0, 1fr) 68px; }
+  .sample-controls button { min-height: 30px; }
+}
+
+/* SAMPLE release editor only */
+#gjImportFallback .gj-release-panel{margin-top:10px;display:grid;gap:5px;background:#0d202c;border:1px solid #39cce6;border-radius:10px;padding:6px;}
+#gjImportFallback .gj-release-wave{display:block;width:100%;height:clamp(65px,23dvh,175px);border-radius:5px;touch-action:none;cursor:ew-resize;}
+#gjImportFallback .gj-release-controls{display:grid;grid-template-columns:36px minmax(0,1fr) 36px 38px;align-items:stretch;gap:5px;}
+#gjImportFallback .gj-release-controls button{min-height:39px;padding:0;color:#e8faff;font-size:19px;border-color:#399eb6;}
+#gjImportFallback .gj-release-range{display:grid;gap:2px;align-content:center;background:#101720;border:1px solid #546a79;border-radius:7px;padding:3px 7px;color:#fff;font-size:11px;}
+#gjImportFallback .gj-release-range span{display:flex;align-items:center;justify-content:space-between;gap:3px;font-weight:800;white-space:nowrap;}
+#gjImportFallback .gj-release-range output{font-variant-numeric:tabular-nums;color:#ffa4b8;}
+#gjImportFallback .gj-release-range input{width:100%;min-width:0;height:20px;margin:0;accent-color:#ff426e;touch-action:pan-x;}
+@media(max-height:440px){#gjImportFallback .gj-release-panel{margin-top:5px;padding:4px;gap:3px;}#gjImportFallback .gj-release-wave{height:clamp(55px,21dvh,90px);}#gjImportFallback .gj-release-controls button{min-height:33px;}}
+
+/* Two-ended waveform trim. */
+#gjImportFallback .gj-trim-info{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#c2dce9;font-size:11px;font-weight:750;}
+#gjImportFallback .gj-trim-info b{color:#ff9bb5;font-variant-numeric:tabular-nums;}
+#gjImportFallback .gj-trim-reset{min-height:24px;padding:2px 9px;font-size:10px;border-color:#3b6f85;}
+#gjImportFallback .gj-release-wave{height:clamp(70px,26dvh,190px);}
+@media(max-height:440px){#gjImportFallback .gj-release-wave{height:clamp(55px,21dvh,90px);}}
+
+/* Hide the trim readout/reset row; waveform dragging stays active. */
+#gjImportFallback .gj-trim-info { display: none !important; }
+
+/* SAMPLE mapping controls: keep normal 4 x 3 PAD layout intact. */
+#samplePage .sample-page-picker { min-width:0; }
+#samplePage .sample-page-picker > label { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+#samplePads .gj-sample-midi-chip { position:absolute; top:4px; left:4px; max-width:calc(100% - 36px); padding:3px 6px; border-radius:5px; background:#0a1924; border:1px solid #427485; color:#a7f3ff; font-size:clamp(8px,1.65vmin,12px); line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#samplePads .gj-sample-midi-clear { position:absolute; top:3px; right:3px; display:grid; place-items:center; min-width:28px; min-height:28px; border:1px solid #b6606a; border-radius:6px; background:#56272e; color:white; font-size:18px; line-height:1; }
+#samplePads .sample-pad.gj-sample-map-waiting { outline:2px solid #21d3f1; outline-offset:-3px; }

@@ -1,0 +1,153 @@
+/* GJ-TRONIX / GJ-Sampler Unified Neon Theme v49
+   VISUAL ONLY: no positioning, sizing, audio, MIDI or event changes.
+   Apply after the original play.css.
+*/
+:root {
+  --bg:#050b12;
+  --surface:#0b1823;
+  --surface-2:#132636;
+  --surface-3:#1c394b;
+  --line:#2c5267;
+  --line-bright:#54b8da;
+  --text:#f2f8ff;
+  --muted:#a4bdce;
+  --cyan:#34e2f5;
+  --cyan-soft:#136c80;
+  --pink:#ed465c;
+  --orange:#ff9251;
+  --green:#15d6aa;
+  --red:#f55367;
+  --shadow:0 14px 44px #0009;
+  color-scheme: dark;
+}
+html,body {
+  background: radial-gradient(ellipse at 50% 0%,#16334b 0%,#0b1726 37%,#050910 78%);
+  color:var(--text);
+}
+.app {
+  background:linear-gradient(145deg,#132334 0%,#08121d 65%,#07101a 100%);
+  border-color:#427189;
+  box-shadow:inset 0 1px 0 #d0f7ff21, inset 0 -1px 0 #000, 0 8px 35px #000b,0 0 24px #0a7aa11c;
+}
+button {
+  background:linear-gradient(150deg,#28455b 0%,#132c3d 46%,#0c1c2b 100%);
+  border-color:#3c738c;
+  color:var(--text);
+  box-shadow:inset 0 1px 0 #c3f5ff25,inset 0 -1px 0 #0005,0 2px 6px #0008;
+}
+button:focus-visible {outline:2px solid #66e9ff;outline-offset:2px;}
+button:active { filter:brightness(1.13); }
+.page-title,.tabs,.transport,.pattern-grid,.sequencer {
+  background:linear-gradient(160deg,#0d2030,#07111e);
+  border-color:#37667e;
+}
+.page-title {
+  color:#5de7f7;
+  text-shadow:0 0 10px #13b3db47;
+}
+.tabs .tab {background:transparent;box-shadow:none;border-color:transparent;}
+.tabs .tab.active,.tab.active {
+  color:#fff;
+  background:linear-gradient(155deg,#e95666,#a82443);
+  border-color:#ff8391;
+  box-shadow:inset 0 1px 0 #ffbdc6aa,0 2px 8px #ed486a36;
+}
+.transport .play {
+  color:#fff;
+  border-color:#ff6876;
+  background:linear-gradient(155deg,#e55d68,#7f2139);
+  box-shadow:inset 0 1px 0 #ffc1c454,0 1px 9px #dd354247;
+}
+.transport .play.is-playing {
+  background:linear-gradient(160deg,#dd4355,#8c1a31);
+  border-color:#ff8291;
+}
+.transport .bpm,#bpmButton {
+  background:linear-gradient(150deg,#124554,#07323e);
+  border-color:#23ccdb;
+  color:#67f7ff;
+  text-shadow:0 0 9px #32dff15c;
+}
+#tapTempo {color:#42e9fa;}
+#restart {color:#ff9a60;}
+#bankButton {color:#f5faff;border-color:#4c9dbb;}
+.pattern-grid {border-color:#37677b;}
+.sample-pad,.pattern-pad {
+  background:linear-gradient(145deg,#26536a 0%,#153548 45%,#0c2434 100%);
+  border-color:#58b9d4;
+  color:#f4fcff;
+  text-shadow:0 1px 3px #001b30;
+  box-shadow:inset 0 1px 0 #bcf9ff30,inset 0 -12px 22px #030e1863,0 2px 5px #0005;
+}
+.sample-pad::before,.pattern-pad::before {
+  background:#45d5ef;
+  box-shadow:0 0 0 2px #05202d,0 0 7px #3de6fa70;
+}
+/* Selected sample uses the normal pad border and shadow. */
+.sample-pad.missing {
+  background:linear-gradient(145deg,#342633,#1a1b27);
+  border-color:#6b5365;color:#d1c6d0;
+}
+.pattern-pad.current {
+  background:linear-gradient(145deg,#0ceda8,#048f74 65%,#036358);
+  border-color:#5dffd5;
+  color:#fff;
+  box-shadow:inset 0 1px 0 #c6ffed66,0 0 14px #08df9a56;
+}
+.pattern-pad.queued {
+  background:linear-gradient(145deg,#ffab5a,#b85421);
+  border-color:#ffd28b;
+  box-shadow:0 0 12px #ec8b3b55;
+}
+.brand-plaque {
+  background:linear-gradient(150deg,#11283b,#081827);
+  border-color:#397992;
+  color:#f5fbff;
+  box-shadow:inset 0 1px 0 #a8eaff24;
+}
+.brand-plaque span {color:#45e8f5;}
+.brand-plaque small {color:#b2c9d9;}
+.brand-plaque small[data-online="true"] {color:#4cf0bd;}
+.audio-unlock,.web-menu {
+  color:#55e5f6;
+  background:linear-gradient(145deg,#16384c,#071b2b);
+  border-color:#4dc5e0;
+}
+.audio-unlock.ready {color:#55e5c0;border-color:#2ccf9f;}
+.track-picker,select,input,textarea {
+  background-color:#0d2535;
+  border-color:#41768b;
+  color:#f6fbff;
+}
+.dialog-card,.access-card {
+  background:linear-gradient(150deg,#173047,#0b1b2b 72%);
+  border-color:#45758a;
+  color:#f1f8ff;
+  box-shadow:0 18px 45px #0009,inset 0 1px 0 #c5f7ff15;
+}
+dialog::backdrop {background:#02070de6;}
+.dialog-title {border-bottom-color:#437187;}
+.dialog-card h2,.dialog-title h2 {color:#f3faff;}
+.display,.number-head output {
+  background:#0a2635;
+  border-color:#3597ad;
+  color:#51e7f9;
+}
+.step {border-color:#3b6c84;background-color:#142c3a;}
+.step.on {background:linear-gradient(180deg,#4ce8f5,#0b8ca8);border-color:#8ef9ff;}
+.step.double {background:linear-gradient(180deg,#ffa95a,#c66620);border-color:#ffd38a;}
+.step.now {box-shadow:inset 0 0 0 2px #f95e79;}
+.channel {
+  background:linear-gradient(180deg,#254255,#102432);
+  border-color:#47839c;
+}
+#mixerDialog,.mixer-card {background:#091827;color:#edf9ff;}
+.channel.master {background:linear-gradient(180deg,#4b382d,#241e1c);border-color:#bd8556;}
+.midi-row {border-bottom-color:#335e72;}
+.midi-value,#projectStatus,#importFileName {color:#55e6f6;}
+.green {background:linear-gradient(150deg,#1fe6a5,#027960) !important;border-color:#72f5cc !important;}
+.blue {background:linear-gradient(150deg,#277c9d,#124056) !important;border-color:#67c6e8 !important;}
+.orange {background:linear-gradient(150deg,#ffa75e,#aa5521) !important;border-color:#ffcc8b !important;}
+.danger {background:linear-gradient(150deg,#b94156,#602237) !important;border-color:#e47081 !important;}
+/* Preserve button labels, grid layout, hit targets and dynamic state classes. */
+@media(prefers-reduced-motion:reduce){button{transition:none;}}
